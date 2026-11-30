@@ -1,0 +1,22 @@
+{
+  "name": "ng-checkup-jetbrains-worker",
+  "private": true,
+  "description": "The Node side of the ng-checkup JetBrains plugin: ng-checkup bundled into one file that answers requests over stdin and stdout.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "build:production": "node esbuild.mjs --production",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "ng-checkup-cli": "2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "esbuild": "^0.28.2",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.5"
+  }
+}

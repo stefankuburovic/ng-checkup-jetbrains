@@ -1,0 +1,8 @@
+.gradle/
+.kotlin/
+build/
+.intellijPlatform/
+.idea/
+worker/node_modules/
+worker/dist/
+*.iml

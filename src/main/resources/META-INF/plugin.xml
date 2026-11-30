@@ -1,0 +1,36 @@
+<idea-plugin>
+    <id>io.github.stefankuburovic.ng-checkup</id>
+    <name>ng-checkup</name>
+    <vendor url="https://github.com/stefankuburovic/ng-checkup">Stefan Kuburovic</vendor>
+    <description><![CDATA[
+<p>ng-checkup's findings in the editor, for Angular and AngularJS projects: upgrade blockers, deprecated APIs, zoneless and signals readiness, template speed, heavy packages, accessibility, translation keys, security, cognitive complexity and more, each at its file and line, with the score in the status bar.</p>
+<ul>
+  <li>Runs when the project opens and after each save, re-parsing only the files that changed.</li>
+  <li>The <b>ng-checkup</b> tool window: the score and the areas that need attention, every finding by area or by file, and the selected one's explanation. Enter or a double click opens the line.</li>
+  <li>Hover a finding for why it matters and a link to its check's documentation.</li>
+  <li><b>Tools | ng-checkup | Open HTML Report</b> opens the full report page.</li>
+  <li><code>ng-checkup.config.json</code> applies as in CI: <code>ignore</code>, <code>only</code>, <code>skip</code>, <code>offline</code>, <code>attributeSelectors</code>, <code>ignoreDependencies</code> and your own <code>rules</code>.</li>
+</ul>
+<p>ng-checkup 2.4.0 is bundled and runs with the Node.js set in <b>Settings | Languages &amp; Frameworks | Node.js</b>. It reads your code and runs none of it; nothing is uploaded, and the npm registry is not asked unless the config file turns <code>offline</code> off.</p>
+<p>Free and MIT. Source: <a href="https://github.com/stefankuburovic/ng-checkup-jetbrains">ng-checkup-jetbrains</a>. The CLI: <a href="https://github.com/stefankuburovic/ng-checkup">ng-checkup</a>.</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>JavaScript</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <postStartupActivity implementation="io.github.stefankuburovic.ngcheckup.NgCheckupStartup"/>
+        <externalAnnotator language="any" implementationClass="io.github.stefankuburovic.ngcheckup.NgCheckupAnnotator"/>
+        <statusBarWidgetFactory id="ngCheckupScore" implementation="io.github.stefankuburovic.ngcheckup.NgCheckupStatusBarFactory"/>
+        <toolWindow id="ng-checkup" anchor="bottom" icon="AllIcons.Toolwindows.ToolWindowProblems" factoryClass="io.github.stefankuburovic.ngcheckup.NgCheckupToolWindowFactory"/>
+        <notificationGroup id="ng-checkup" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="ngCheckup.Menu" text="ng-checkup" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="ngCheckup.Run" class="io.github.stefankuburovic.ngcheckup.RunAction"/>
+            <action id="ngCheckup.OpenReport" class="io.github.stefankuburovic.ngcheckup.OpenReportAction"/>
+        </group>
+    </actions>
+</idea-plugin>
