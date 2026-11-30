@@ -1,3 +1,4 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
@@ -34,6 +35,8 @@ tasks.withType<JavaCompile>().configureEach { options.release.set(21) }
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_21)
+        // Real JVM default methods, no compatibility bridges: the bridges re-declare platform methods marked internal or deprecated (getIcon, isApplicable), which the Marketplace verifier reports as our own use of them.
+        jvmDefault.set(JvmDefaultMode.NO_COMPATIBILITY)
         freeCompilerArgs.add("-Xjdk-release=21")
         // The Kotlin standard library is the one the IDE bundles, so the code is compiled against its API.
         apiVersion.set(KotlinVersion.KOTLIN_2_1)
@@ -43,6 +46,13 @@ kotlin {
 
 intellijPlatform {
     buildSearchableOptions = false
+    // ./gradlew verifyPlugin: the Marketplace's own compatibility check, against the IDE given with -PverifyIde (an installed one), else the newest WebStorm release.
+    pluginVerification {
+        ides {
+            val verifyIde = providers.gradleProperty("verifyIde").orNull
+            if (verifyIde != null) local(file(verifyIde)) else recommended()
+        }
+    }
     pluginConfiguration {
         version = providers.gradleProperty("pluginVersion")
         ideaVersion {
