@@ -20,6 +20,7 @@ class NgCheckupAnnotator : ExternalAnnotator<NgCheckupAnnotator.Info, NgCheckupA
     override fun collectInformation(file: PsiFile): Info? {
         val virtualFile = file.virtualFile ?: return null
         val entries = NgCheckupService.getInstance(file.project).entriesFor(virtualFile)
+        com.intellij.openapi.diagnostic.logger<NgCheckupAnnotator>().debug("ng-checkup: annotating ${virtualFile.path} (${file.language.id}): ${entries.size} entries")
         if (entries.isEmpty()) return null
         val document = PsiDocumentManager.getInstance(file.project).getDocument(file) ?: return null
         return Info(entries, document)

@@ -2,6 +2,8 @@
 
 **[ng-checkup](https://github.com/stefankuburovic/ng-checkup#readme) findings in the editor, for Angular and AngularJS projects.**
 
+![Findings by area in the ng-checkup tool window, with the selected one explained, and underlined in the editor](docs/screenshots/1-findings-by-area.png)
+
 ng-checkup grades an Angular codebase on how far it is from current Angular: the version gap, deprecated APIs, third-party packages, zoneless readiness, signals and standalone adoption, state management, testing, type safety, security, circular dependencies, cognitive complexity and bundle size. This plugin runs it on your project and puts every finding where the code is.
 
 ## What you get

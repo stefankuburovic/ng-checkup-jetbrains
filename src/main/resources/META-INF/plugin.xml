@@ -20,7 +20,11 @@
 
     <extensions defaultExtensionNs="com.intellij">
         <postStartupActivity implementation="io.github.stefankuburovic.ngcheckup.NgCheckupStartup"/>
-        <externalAnnotator language="any" implementationClass="io.github.stefankuburovic.ngcheckup.NgCheckupAnnotator"/>
+        <!-- One per base language: TypeScript is a dialect of JavaScript, Angular templates of HTML, SCSS and LESS of CSS, so each file gets one annotator. -->
+        <externalAnnotator language="JavaScript" implementationClass="io.github.stefankuburovic.ngcheckup.NgCheckupAnnotator"/>
+        <externalAnnotator language="HTML" implementationClass="io.github.stefankuburovic.ngcheckup.NgCheckupAnnotator"/>
+        <externalAnnotator language="JSON" implementationClass="io.github.stefankuburovic.ngcheckup.NgCheckupAnnotator"/>
+        <externalAnnotator language="CSS" implementationClass="io.github.stefankuburovic.ngcheckup.NgCheckupAnnotator"/>
         <statusBarWidgetFactory id="ngCheckupScore" implementation="io.github.stefankuburovic.ngcheckup.NgCheckupStatusBarFactory"/>
         <toolWindow id="ng-checkup" anchor="bottom" icon="AllIcons.Toolwindows.ToolWindowProblems" factoryClass="io.github.stefankuburovic.ngcheckup.NgCheckupToolWindowFactory"/>
         <notificationGroup id="ng-checkup" displayType="BALLOON"/>
