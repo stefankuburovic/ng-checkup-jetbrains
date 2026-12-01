@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A plugin icon, `pluginIcon.svg` and `pluginIcon_dark.svg`: the ng-checkup mark, in a deeper ink for the light IDE theme and a lighter one for the dark.
+
 ## 0.1.1
 
 - Findings now show in the editor. 0.1.0 registered its annotator for every language at once, which the IDE does not run for external annotators, so only the tool window and the status bar worked. It is now registered for JavaScript and TypeScript, HTML and Angular templates, JSON, and CSS, SCSS and Less.
