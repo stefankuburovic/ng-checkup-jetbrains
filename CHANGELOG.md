@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.2
 
 - A plugin icon, `pluginIcon.svg` and `pluginIcon_dark.svg`: the ng-checkup mark, in a deeper ink for the light IDE theme and a lighter one for the dark.
+- Bundles ng-checkup 2.4.1. No change to the findings, grades or score the plugin shows.
 
 ## 0.1.1
 

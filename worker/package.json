@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "ng-checkup-cli": "2.4.0"
+    "ng-checkup-cli": "2.4.1"
   },
   "devDependencies": {
     "@types/node": "^22.20.5",
